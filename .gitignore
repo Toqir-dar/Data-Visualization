@@ -17,3 +17,6 @@ Thumbs.db
 # Power BI / temp
 *.tmp
 ~$*
+
+# Local misc (not part of the course project)
+normalize_qwen15_slim/

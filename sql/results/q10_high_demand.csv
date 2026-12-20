@@ -1,0 +1,11 @@
+dimension,category,p90,days,high_days,high_rate_pct,share_of_high_days_pct
+day_type,Working,7290.0,500,53,10.6,71.62
+day_type,Weekend,7290.0,210,20,9.52,27.03
+day_type,Holiday,7290.0,21,1,4.76,1.35
+season,Summer,7290.0,188,33,17.55,44.59
+season,Fall,7290.0,178,22,12.36,29.73
+season,Spring,7290.0,184,18,9.78,24.32
+season,Winter,7290.0,181,1,0.55,1.35
+weather,Clear / Partly cloudy,7290.0,463,60,12.96,81.08
+weather,Mist / Cloudy,7290.0,247,14,5.67,18.92
+weather,Light rain / snow,7290.0,21,0,0.0,0.0

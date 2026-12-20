@@ -1,0 +1,163 @@
+start_zone,end_zone,member_type,simulated_trips,simulated_renters,mean_minutes
+Northwest,Northwest,registered,5923,4654,12.32
+Downtown,Northwest,registered,5308,4318,12.12
+Northwest,Downtown,registered,4136,3493,12.16
+Downtown,Downtown,registered,3906,3304,12.27
+Northeast,Northwest,registered,2331,2115,12.31
+Northwest,Southeast,registered,2230,2041,12.16
+National Mall,Northwest,registered,2218,2022,12.24
+Northwest,Northeast,registered,2206,2032,12.23
+Downtown,Southeast,registered,2080,1907,12.19
+Downtown,Northeast,registered,2023,1868,12.13
+Southeast,Northwest,registered,1958,1803,12.23
+Northwest,National Mall,registered,1656,1556,12.35
+Northeast,Downtown,registered,1592,1500,12.46
+Downtown,National Mall,registered,1507,1411,12.23
+Downtown,Northwest,casual,1492,1366,22.71
+National Mall,Downtown,registered,1425,1342,12.37
+Southeast,Downtown,registered,1420,1352,12.3
+Southwest,Northwest,registered,1296,1237,12.22
+Northwest,Georgetown,registered,1227,1148,12.11
+Northwest,Southwest,registered,1197,1136,12.04
+Georgetown,Northwest,registered,1181,1124,12.54
+Northwest,Capitol Hill,registered,1162,1106,12.19
+Northwest,West End,registered,1128,1066,12.23
+West End,Northwest,registered,1120,1080,12.44
+Downtown,Downtown,casual,1077,1009,23.18
+Capitol Hill,Northwest,registered,1076,1028,12.35
+Downtown,Southwest,registered,1065,1019,12.2
+Downtown,West End,registered,1064,1016,12.38
+Downtown,Capitol Hill,registered,1045,996,12.35
+Downtown,Georgetown,registered,1028,992,12.35
+Northeast,Northeast,registered,1021,972,12.26
+National Mall,Northwest,casual,966,925,23.13
+Northeast,Southeast,registered,949,921,12.1
+Southwest,Downtown,registered,922,886,12.3
+Northwest,Northwest,casual,921,866,23.51
+Southeast,Southeast,registered,901,857,11.93
+National Mall,Southeast,registered,877,845,12.08
+National Mall,Northeast,registered,845,812,12.17
+Georgetown,Downtown,registered,814,790,12.19
+West End,Downtown,registered,779,760,12.32
+Southeast,Northeast,registered,768,743,12.31
+Capitol Hill,Downtown,registered,754,729,12.12
+National Mall,National Mall,registered,729,707,12.05
+Northeast,National Mall,registered,702,676,12.09
+Georgetown,Northwest,casual,660,633,23.01
+National Mall,Downtown,casual,646,623,22.98
+Downtown,Southeast,casual,616,588,23.75
+Southeast,National Mall,registered,614,596,12.32
+Northwest,Downtown,casual,595,579,23.97
+Downtown,Northeast,casual,564,546,23.5
+Southwest,Southeast,registered,547,531,12.3
+Southwest,Northeast,registered,507,498,12.43
+Georgetown,Northeast,registered,480,477,12.32
+Capitol Hill,Southeast,registered,477,470,12.13
+Capitol Hill,Northeast,registered,472,467,11.95
+National Mall,Southwest,registered,466,459,12.49
+Georgetown,Southeast,registered,461,451,12.42
+National Mall,Georgetown,registered,461,447,12.36
+Northeast,Capitol Hill,registered,460,450,12.48
+Northeast,Georgetown,registered,457,440,11.95
+Northeast,Southwest,registered,457,450,12.0
+West End,Southeast,registered,457,451,12.02
+West End,Northeast,registered,447,438,12.27
+National Mall,Capitol Hill,registered,444,436,11.95
+Southeast,Capitol Hill,registered,436,432,12.26
+Downtown,National Mall,casual,428,413,22.86
+Southeast,West End,registered,428,419,12.87
+Georgetown,Downtown,casual,427,409,23.46
+National Mall,West End,registered,424,417,12.36
+Southeast,Southwest,registered,414,408,11.45
+Northeast,West End,registered,408,399,12.69
+Southeast,Georgetown,registered,401,397,12.03
+National Mall,Southeast,casual,394,380,23.35
+National Mall,Northeast,casual,390,379,22.28
+Southeast,Northwest,casual,387,379,22.74
+Northwest,Southeast,casual,380,372,22.79
+Southwest,National Mall,registered,379,369,12.39
+Southwest,Southwest,registered,370,356,12.32
+Northwest,Northeast,casual,360,351,22.86
+West End,National Mall,registered,353,346,11.89
+National Mall,National Mall,casual,350,344,23.61
+Northeast,Northwest,casual,347,338,25.25
+Capitol Hill,National Mall,registered,343,334,12.0
+Georgetown,National Mall,registered,337,333,12.23
+Downtown,Georgetown,casual,313,306,23.34
+Southwest,Capitol Hill,registered,313,309,12.84
+Downtown,Capitol Hill,casual,291,286,23.15
+Capitol Hill,Capitol Hill,registered,288,284,12.19
+Georgetown,Georgetown,registered,280,277,12.47
+West End,West End,registered,277,276,12.31
+Southwest,Georgetown,registered,269,264,12.39
+Downtown,Southwest,casual,267,259,22.79
+Northwest,National Mall,casual,266,265,22.73
+Southwest,West End,registered,260,255,11.81
+Downtown,West End,casual,252,249,24.1
+Georgetown,Northeast,casual,250,248,23.3
+West End,Southwest,registered,250,247,12.39
+Southeast,Downtown,casual,249,245,23.86
+Capitol Hill,West End,registered,242,239,12.1
+Northeast,Downtown,casual,242,238,23.47
+Georgetown,Southeast,casual,241,239,22.04
+Capitol Hill,Southwest,registered,240,237,12.27
+Georgetown,West End,registered,236,234,12.12
+West End,Capitol Hill,registered,233,231,12.28
+Georgetown,Southwest,registered,227,225,12.47
+Capitol Hill,Georgetown,registered,217,212,11.88
+West End,Georgetown,registered,214,210,12.12
+National Mall,Southwest,casual,207,203,24.22
+Georgetown,Capitol Hill,registered,206,203,11.88
+National Mall,West End,casual,205,204,22.77
+Georgetown,National Mall,casual,203,202,22.47
+National Mall,Capitol Hill,casual,203,198,25.05
+Northwest,West End,casual,185,185,22.67
+National Mall,Georgetown,casual,180,176,23.7
+Northeast,Northeast,casual,175,174,24.62
+Northwest,Georgetown,casual,169,169,23.16
+Southwest,Northwest,casual,167,167,24.92
+Northwest,Capitol Hill,casual,166,164,23.19
+Northwest,Southwest,casual,164,162,23.85
+Capitol Hill,Northwest,casual,156,156,22.32
+Northeast,Southeast,casual,156,156,22.14
+West End,Northwest,casual,154,152,23.72
+Georgetown,Georgetown,casual,146,146,24.83
+Southeast,Southeast,casual,144,144,23.03
+Southwest,Downtown,casual,144,143,22.27
+Southeast,Northeast,casual,141,141,26.07
+Georgetown,Capitol Hill,casual,133,131,23.84
+Georgetown,Southwest,casual,132,131,24.29
+Capitol Hill,Downtown,casual,116,115,22.35
+Northeast,National Mall,casual,110,110,21.71
+Georgetown,West End,casual,109,107,23.01
+West End,Downtown,casual,108,106,22.99
+Southeast,National Mall,casual,91,91,22.67
+Capitol Hill,Northeast,casual,80,80,23.57
+Southeast,Southwest,casual,76,73,22.92
+Southwest,Southeast,casual,74,74,26.95
+West End,Southeast,casual,74,74,23.04
+Capitol Hill,Southeast,casual,68,68,21.67
+Northeast,West End,casual,67,67,22.49
+Southeast,West End,casual,66,66,23.68
+Southeast,Capitol Hill,casual,64,64,23.73
+Southeast,Georgetown,casual,64,64,19.98
+Southwest,National Mall,casual,62,62,20.66
+West End,Northeast,casual,61,61,20.99
+Northeast,Georgetown,casual,60,60,20.35
+Southwest,Northeast,casual,60,60,24.62
+Northeast,Southwest,casual,58,58,25.56
+West End,National Mall,casual,55,55,25.07
+Northeast,Capitol Hill,casual,54,54,22.11
+Capitol Hill,National Mall,casual,51,51,21.23
+Capitol Hill,Capitol Hill,casual,45,45,24.22
+Capitol Hill,Georgetown,casual,41,41,24.92
+Southwest,Southwest,casual,39,39,22.64
+Capitol Hill,Southwest,casual,37,37,20.41
+Southwest,West End,casual,37,37,23.09
+West End,Southwest,casual,36,36,26.38
+West End,Capitol Hill,casual,35,35,25.31
+Southwest,Georgetown,casual,32,32,24.18
+West End,West End,casual,31,31,22.92
+Southwest,Capitol Hill,casual,29,29,23.53
+West End,Georgetown,casual,26,26,24.58
+Capitol Hill,West End,casual,14,14,22.11

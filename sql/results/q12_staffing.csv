@@ -1,0 +1,7 @@
+schedule,hr,observations,mean_hourly,priority
+Working,17,499,525.29,1
+Working,18,498,492.23,2
+Working,8,496,477.01,3
+Non-working,13,231,372.73,1
+Non-working,12,231,366.26,2
+Non-working,14,231,364.65,3

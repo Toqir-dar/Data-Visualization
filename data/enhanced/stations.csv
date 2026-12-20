@@ -1,0 +1,37 @@
+station_id,station_name,latitude,longitude,dock_capacity,zone,is_tourist_area
+ST001,Massachusetts Ave & Dupont Circle,38.9097,-77.0434,35,Northwest,0
+ST002,15th & P St NW,38.9097,-77.0346,23,Northwest,0
+ST003,14th & V St NW,38.9178,-77.0321,19,Northwest,0
+ST004,Columbia Rd & Belmont St NW,38.9207,-77.0436,15,Northwest,0
+ST005,Adams Mill & Columbia Rd NW,38.9229,-77.0424,17,Northwest,0
+ST006,Calvert St & Woodley Pl NW,38.9236,-77.0509,19,Northwest,0
+ST007,Connecticut Ave & R St NW,38.9127,-77.0457,23,Northwest,0
+ST008,17th & K St NW,38.9028,-77.0391,31,Downtown,1
+ST009,18th & M St NW,38.9054,-77.0419,27,Downtown,1
+ST010,15th & Constitution Ave NW,38.8923,-77.0335,23,Downtown,1
+ST011,Jefferson Memorial,38.8814,-77.0365,35,National Mall,1
+ST012,Lincoln Memorial,38.8893,-77.0502,27,National Mall,1
+ST013,Smithsonian / Independence Ave,38.8882,-77.0281,31,National Mall,1
+ST014,Union Station / Columbus Circle,38.897,-77.0063,43,Northeast,0
+ST015,1st & M St NE,38.9057,-77.0056,19,Northeast,0
+ST016,Eastern Market / 7th & C St SE,38.886,-76.996,23,Southeast,0
+ST017,8th & D St SE,38.885,-76.9949,15,Southeast,0
+ST018,Potomac Ave & 8th St SE,38.8767,-76.9944,15,Southeast,0
+ST019,Waterfront / Maine Ave SW,38.882,-77.0245,23,Southwest,0
+ST020,L'Enfant Plaza / 7th & D St SW,38.8847,-77.023,27,Southwest,0
+ST021,Georgetown / Wisconsin & M St,38.9051,-77.0629,23,Georgetown,1
+ST022,34th & M St NW,38.9052,-77.0677,15,Georgetown,1
+ST023,Foggy Bottom / 23rd & I St NW,38.9008,-77.0503,19,West End,0
+ST024,GWU / 21st & I St NW,38.9008,-77.0468,23,West End,0
+ST025,Thomas Circle / 14th & M St NW,38.9057,-77.0319,27,Downtown,1
+ST026,Metro Center / 12th & G St NW,38.8983,-77.0278,31,Downtown,1
+ST027,Gallery Place / 7th & F St NW,38.8974,-77.0223,27,Downtown,1
+ST028,Navy Yard / 1st & N St SE,38.8748,-77.0059,23,Southeast,0
+ST029,Capitol South / 1st & C St SE,38.8854,-77.0059,19,Capitol Hill,0
+ST030,Supreme Court / 1st & E St NE,38.89,-77.0047,15,Capitol Hill,0
+ST031,Convention Center / 7th & K St NW,38.9023,-77.022,23,Downtown,1
+ST032,U St / 13th & U St NW,38.9169,-77.0298,19,Northwest,0
+ST033,Shaw / 7th & T St NW,38.9156,-77.022,15,Northwest,0
+ST034,NoMa / 1st & N St NE,38.9072,-77.0057,19,Northeast,0
+ST035,Brookland / Michigan Ave NE,38.9335,-76.998,15,Northeast,0
+ST036,Van Ness / Connecticut Ave NW,38.9445,-77.063,15,Northwest,0

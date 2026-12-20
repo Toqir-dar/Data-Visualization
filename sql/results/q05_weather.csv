@@ -1,0 +1,5 @@
+weathersit,weathersit_label,days,mean_daily,min_daily,max_daily
+1,Clear / Partly cloudy,463,4876.79,431.0,8714.0
+2,Mist / Cloudy,247,4035.86,605.0,8362.0
+3,Light rain / snow,21,1803.29,22.0,4639.0
+4,Heavy rain / snow / fog,0,,,

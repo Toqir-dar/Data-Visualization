@@ -1,13 +1,22 @@
 # Part A – Dataset Understanding and Problem Definition
 
 **Course:** Data Visualization (5th Semester)  
-**Group:** Group 2  
+**Group:** Group 02  
 **Project:** Bike Sharing Demand & Mobility Analytics System  
 **Dataset:** Bike Sharing Dataset (UCI Machine Learning Repository)  
 **Official source:** https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset  
 **Citation:** Fanaee-T, H. (2013). Bike Sharing [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5W894  
 **Files used:** `day.csv`, `hour.csv`  
 **Download / local copy date:** 4 December 2026  
+
+### Group members
+
+| Name | Roll number |
+| --- | --- |
+| Toqir Dar | 2024-DS-34 |
+| Abdullah Amjad | 2024-DS-55 |
+| Essam Bhatti | 2024-DS-10 |
+| Huzaifa Muzammil | 2024-DS-47 |
 
 ---
 
