@@ -103,6 +103,26 @@ UNION ALL
 SELECT 'hour', COUNT(*), MIN(dteday), MAX(dteday), SUM(casual), SUM(registered), SUM(cnt)
 FROM hourly;
 
+-- result: kpi_totals
+-- One row of headline totals. Official rentals come from the daily file only.
+-- Synthetic stations, renters and trips are a separate redesign and must not be
+-- added to the UCI rental counts.
+SELECT
+    (SELECT COUNT(*) FROM daily) AS total_days,
+    (SELECT COUNT(*) FROM hourly) AS total_hourly_records,
+    (SELECT SUM(casual) FROM daily) AS total_casual,
+    (SELECT SUM(registered) FROM daily) AS total_registered,
+    (SELECT SUM(cnt) FROM daily) AS total_rentals,
+    (SELECT COUNT(*) FROM stations) AS total_stations,
+    (SELECT COUNT(*) FROM renters) AS total_renters,
+    (SELECT COUNT(*) FROM renters WHERE member_type = 'casual') AS total_casual_renters,
+    (SELECT COUNT(*) FROM renters WHERE member_type = 'registered') AS total_registered_renters,
+    (SELECT COUNT(*) FROM trips) AS total_synthetic_trips,
+    (SELECT COUNT(*) FROM trips AS t JOIN renters AS r USING (renter_id)
+     WHERE r.member_type = 'casual') AS total_casual_trips,
+    (SELECT COUNT(*) FROM trips AS t JOIN renters AS r USING (renter_id)
+     WHERE r.member_type = 'registered') AS total_registered_trips;
+
 -- result: check_coverage
 -- Aggregate first so the join cannot repeat daily counts. Missing hours are not zeros.
 SELECT COUNT(*) AS days, SUM(24 - COALESCE(h.hours, 0)) AS missing_hours,

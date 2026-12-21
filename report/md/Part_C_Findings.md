@@ -7,6 +7,24 @@ The daily and hourly files describe the same rentals. The [coverage check](../..
 found 165 missing hour slots on 76 dates, but the observed hourly counts summed to
 the daily counts for all 731 dates, including both rider types.
 
+## Totals
+
+The [headline totals](../../sql/results/kpi_totals.csv) are:
+
+| Total | Value |
+| --- | ---: |
+| Days | 731 |
+| Hourly records | 17,379 |
+| Casual rentals | 620,017 |
+| Registered rentals | 2,672,662 |
+| All rentals | 3,292,679 |
+| Stations (synthetic) | 36 |
+| Renters (synthetic) | 20,000 |
+| Synthetic trips | 99,552 |
+
+Casual and registered rentals add to the official total. The 99,552 synthetic trips
+are a separate sample and are not included in the 3,292,679 official rentals.
+
 ## Calendar and weather
 
 1. **Total rentals.** Of [3,292,679 rentals](../../sql/results/q01_rentals.csv),

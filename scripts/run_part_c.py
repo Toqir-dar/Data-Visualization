@@ -35,7 +35,15 @@ def load_synthetic(db):
     for table in ("stations", "renters"):
         load(db, table, pd.read_csv(DATA / "enhanced" / f"{table}.csv"))
     cols = [col[1] for col in db.execute("PRAGMA table_info(trips)")]
-    trips = pd.read_csv(DATA / "enhanced/trips.csv", usecols=cols + ["member_type"])
+    trips = pd.read_csv(DATA / "enhanced/trips.csv")
+    # Current trip exports omit the synthetic marker and use DD/MM/YYYY times.
+    if "data_source" not in trips.columns:
+        trips["data_source"] = "synthetic_enhanced_from_hour_csv"
+    for field in ("started_at", "ended_at"):
+        trips[field] = pd.to_datetime(trips[field], dayfirst=True).dt.strftime("%Y-%m-%d %H:%M:%S")
+    missing = [col for col in cols + ["member_type"] if col not in trips.columns]
+    if missing:
+        raise ValueError(f"trips.csv is missing {missing}")
     load(db, "trips", trips)
     joined = pd.read_sql_query(
         "SELECT ride_id, member_type FROM trips JOIN renters USING (renter_id)", db
@@ -58,6 +66,38 @@ def verify(db, day, hour, answers):
         for field in ("casual", "registered", "cnt"):
             if totals["rentals" if field == "cnt" else field] != source[field].sum():
                 raise ValueError(f"{grain}: {field} total differs from Pandas")
+    kpis = answers["kpi_totals"].iloc[0]
+    expected = {
+        "total_days": len(day),
+        "total_hourly_records": len(hour),
+        "total_casual": int(day.casual.sum()),
+        "total_registered": int(day.registered.sum()),
+        "total_rentals": int(day.cnt.sum()),
+        "total_stations": db.execute("SELECT COUNT(*) FROM stations").fetchone()[0],
+        "total_renters": db.execute("SELECT COUNT(*) FROM renters").fetchone()[0],
+        "total_casual_renters": db.execute(
+            "SELECT COUNT(*) FROM renters WHERE member_type = 'casual'"
+        ).fetchone()[0],
+        "total_registered_renters": db.execute(
+            "SELECT COUNT(*) FROM renters WHERE member_type = 'registered'"
+        ).fetchone()[0],
+        "total_synthetic_trips": db.execute("SELECT COUNT(*) FROM trips").fetchone()[0],
+        "total_casual_trips": db.execute(
+            "SELECT COUNT(*) FROM trips AS t JOIN renters AS r USING (renter_id) "
+            "WHERE r.member_type = 'casual'"
+        ).fetchone()[0],
+        "total_registered_trips": db.execute(
+            "SELECT COUNT(*) FROM trips AS t JOIN renters AS r USING (renter_id) "
+            "WHERE r.member_type = 'registered'"
+        ).fetchone()[0],
+    }
+    for field, value in expected.items():
+        if int(kpis[field]) != value:
+            raise ValueError(f"KPI {field}: {kpis[field]} != {value}")
+    if int(kpis.total_casual) + int(kpis.total_registered) != int(kpis.total_rentals):
+        raise ValueError("Casual and registered totals do not add to total rentals")
+    if int(kpis.total_casual_trips) + int(kpis.total_registered_trips) != int(kpis.total_synthetic_trips):
+        raise ValueError("Synthetic trip totals do not add up")
     coverage = answers["check_coverage"].iloc[0]
     if coverage.mismatched_days or coverage.missing_hours != len(day) * 24 - len(hour):
         raise ValueError("Hourly observations do not reconcile to the daily data")
@@ -142,6 +182,7 @@ def main():
         staging.replace(DATABASE)
     print(answers["check_totals"].to_string(index=False))
     print(answers["check_coverage"].to_string(index=False))
+    print(answers["kpi_totals"].T.rename(columns={0: "total"}).to_string())
     print(f"Verified {DATABASE.name}; exported {len(answers)} results to sql/results.")
 
 

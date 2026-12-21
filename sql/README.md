@@ -6,10 +6,26 @@ Run a selected statement, including its `WITH` clause, or run the whole file aga
 the supplied database. The schema uses `IF NOT EXISTS`; rerunning it does not reload
 or duplicate records. Enable `PRAGMA foreign_keys = ON` in any new editing session.
 
-For a quick demonstration, run `check_totals`, `check_coverage`, then `q12_staffing`.
-The exported [results](results/) include two checks, 14 analytical outputs for the
-12 questions, and one separate synthetic example. See [the findings](../report/md/Part_C_Findings.md)
-for interpretation and operational recommendations.
+For a quick demonstration, run `kpi_totals`, `check_totals`, `check_coverage`, then
+`q12_staffing`. The exported [results](results/) include the headline totals, two
+checks, 14 analytical outputs for the 12 questions, and one separate synthetic
+example. See [the findings](../report/md/Part_C_Findings.md) for interpretation and
+operational recommendations.
+
+Headline totals from [kpi_totals.csv](results/kpi_totals.csv):
+
+| Total | Value | Source |
+| --- | ---: | --- |
+| Days | 731 | Official daily file |
+| Hourly records | 17,379 | Official hourly file |
+| Casual rentals | 620,017 | Official daily file |
+| Registered rentals | 2,672,662 | Official daily file |
+| All rentals | 3,292,679 | Official daily file |
+| Stations | 36 | Synthetic redesign |
+| Renters | 20,000 | Synthetic redesign |
+| Synthetic trips | 99,552 | Synthetic redesign |
+
+Do not add the official rental totals to the synthetic trip totals.
 
 ## Rebuild from the project root
 
@@ -31,7 +47,9 @@ The `.sql` file alone creates empty tables in a new database. The
 2. Load calendar dates from the daily frame and distinct weather codes from **both**
    frames. Insert the two observation tables with foreign keys enabled.
 3. Load `data/enhanced/stations.csv`, `renters.csv` and `trips.csv` into independent
-   demo tables. Do not append trips or their station-hour summary to official demand.
+   demo tables. If `data_source` is absent, the loader writes the synthetic marker.
+   Trip times are stored as ISO timestamps so overnight rides sort correctly.
+   Do not append trips or their station-hour summary to official demand.
 4. Execute each `-- result: name` block, compare the outputs to pandas, then
    write `results/name.csv` and replace the database. Close other SQLite clients
    before rebuilding. The loader builds a fresh database, so save any personal
