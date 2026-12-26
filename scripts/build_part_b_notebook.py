@@ -547,11 +547,14 @@ sns.barplot(
     data=day,
     x="weathersit_label",
     y="cnt",
-    order=list(WEATHER_MAP.values()),
+    order=[WEATHER_MAP[code] for code in sorted(day["weathersit"].unique())],
     color="#4C7C8A",
     errorbar=None,
 )
 plt.title("Fig 6 — Mean daily rentals by weather situation (association)")
+# Weather code 4 never describes a whole day, so there is no daily mean to plot.
+severe_hours = int((hour["weathersit"] == 4).sum())
+plt.xlabel(f"Weather situation (no day was classed heavy rain / snow / fog; it occurs in {severe_hours} hourly records)")
 plt.xticks(rotation=15, ha="right")
 plt.ylabel("Mean cnt")
 save_fig("fig06_weather_bar.png")
@@ -580,21 +583,40 @@ save_fig("fig09_hourly_profile.png")
 
 # 10 Hourly working vs non-working
 plt.figure()
-sns.lineplot(data=hour, x="hr", y="cnt", hue="workingday", estimator="mean", errorbar=None)
-plt.title("Fig 10 — Hourly demand: workingday 0 vs 1")
+sns.lineplot(
+    data=hour.assign(schedule=hour["workingday"].map({1: "Working day", 0: "Non-working day"})),
+    x="hr",
+    y="cnt",
+    hue="schedule",
+    hue_order=["Working day", "Non-working day"],
+    estimator="mean",
+    errorbar=None,
+)
+plt.title("Fig 10 — Mean hourly rentals: working vs non-working days")
 plt.xlabel("Hour")
+plt.ylabel("Mean rentals per hour")
+plt.legend(title=None)
 plt.xticks(range(0, 24, 2))
 save_fig("fig10_hourly_workingday.png")
 """))
 
 cells.append(code(r"""
-# 11 Casual vs registered by season (stacked share)
+# 11 Casual vs registered by season (totals and shares)
+USER_COLORS = {"casual": "#C45C26", "registered": "#2A78D6"}
 q11_plot = day.groupby("season_label")[["casual", "registered"]].sum().reindex(["Winter", "Spring", "Summer", "Fall"])
-ax = q11_plot.plot(kind="bar", stacked=True, color=["#C45C26", "#1B3A4B"], figsize=(9, 4.5))
-ax.set_title("Fig 11 — Casual vs registered totals by season")
-ax.set_xlabel("Season")
-ax.set_ylabel("Total rentals")
-plt.xticks(rotation=0)
+q11_share = q11_plot.div(q11_plot.sum(axis=1), axis=0) * 100
+fig, axes = plt.subplots(1, 2, figsize=(12, 4.8))
+(q11_plot / 1000).plot(kind="bar", stacked=True, color=USER_COLORS, ax=axes[0], rot=0, legend=False)
+axes[0].set(title="Total rentals", xlabel="Season", ylabel="Rentals (thousands)")
+q11_share.plot(kind="bar", stacked=True, color=USER_COLORS, ax=axes[1], rot=0, legend=False)
+axes[1].set(title="Share of rentals", xlabel="Season", ylabel="Share (%)", ylim=(0, 100))
+for bars in axes[1].containers:
+    axes[1].bar_label(bars, fmt="%.1f%%", label_type="center", color="white")
+for ax in axes:
+    ax.grid(axis="x", visible=False)
+handles, labels = axes[0].get_legend_handles_labels()
+fig.legend(handles, ["Casual", "Registered"], loc="lower center", bbox_to_anchor=(0.5, -0.06), ncol=2, frameon=False)
+fig.suptitle("Fig 11 — Casual vs registered rentals by season")
 save_fig("fig11_user_mix_season.png")
 
 # 12 YoY total comparison
@@ -625,6 +647,218 @@ if trips_stations is not None:
     save_fig("fig14_zone_od_heatmap.png")
 
 print("Figures saved:", figures)
+"""))
+
+cells.append(md(r"""
+### B8.1 Additional charts — remaining fields and patterns
+
+Figs 15–23 use the official daily/hourly data. **Figs 24–25 are synthetic demonstrations only.**
+All relationships are associations, not causal effects.
+"""))
+
+cells.append(code(r"""
+SEASON_ORDER = ["Winter", "Spring", "Summer", "Fall"]
+WEATHER_ORDER = [WEATHER_MAP[code] for code in (1, 2, 3)]  # code 4 has no daily rows
+DAY_TYPE_ORDER = ["Working", "Weekend", "Holiday"]
+
+# 15 Humidity and wind speed
+# A daily mean humidity of 0% is not physically plausible, so it is left out of the humidity panel only.
+valid_hum = day[day["hum_pct"] > 0]
+print("Days left out of humidity panel (0% humidity):", day.loc[day["hum_pct"] == 0, "dteday"].dt.date.astype(str).tolist())
+corr_hum = valid_hum["hum_pct"].corr(valid_hum["cnt"])
+corr_wind = day["windspeed_raw"].corr(day["cnt"])
+fig, axes = plt.subplots(1, 2, figsize=(12, 4.8), sharey=True)
+for ax, frame, col, label, r in [
+    (axes[0], valid_hum, "hum_pct", "Humidity (%)", corr_hum),
+    (axes[1], day, "windspeed_raw", "Wind speed (dataset units × 67)", corr_wind),
+]:
+    sns.regplot(data=frame, x=col, y="cnt", ax=ax, color="#2A6F7F", scatter_kws={"alpha": 0.35}, line_kws={"color": "crimson"})
+    ax.set(title=f"r = {r:.2f}, n = {len(frame)} days", xlabel=label, ylabel="Daily rentals")
+axes[1].set_ylabel("")
+fig.suptitle("Fig 15 — Humidity and wind speed vs daily rentals")
+save_fig("fig15_humidity_wind.png")
+
+# 16 Correlation heatmap
+corr_labels = {
+    "temp_c": "Temperature", "atemp_c": "Feeling temp.", "hum_pct": "Humidity", "windspeed_raw": "Wind speed",
+    "casual": "Casual", "registered": "Registered", "cnt": "Total rentals",
+}
+# Same humidity rule as Fig 15: the 0% day is treated as missing.
+corr = day.assign(hum_pct=day["hum_pct"].where(day["hum_pct"] > 0))[list(corr_labels)].rename(columns=corr_labels).corr()
+corr_view = corr.iloc[1:, :-1]  # drop the empty first row and last column of the lower triangle
+plt.figure(figsize=(8.5, 6.5))
+sns.heatmap(
+    corr_view, mask=np.triu(np.ones_like(corr_view, dtype=bool), k=1), annot=True, fmt=".2f", cmap="RdBu_r",
+    vmin=-1, vmax=1, center=0, linewidths=1, cbar_kws={"label": "Pearson correlation"},
+)
+plt.grid(False)
+plt.title("Fig 16 — Correlations between daily numeric fields")
+save_fig("fig16_correlation_heatmap.png")
+"""))
+
+cells.append(code(r"""
+# 17 Hourly profile by user type and day type
+user_hour = hour.groupby(["day_type", "hr"])[["casual", "registered"]].mean()
+fig, axes = plt.subplots(1, 3, figsize=(14, 4.6), sharey=True)
+for ax, day_type in zip(axes, DAY_TYPE_ORDER):
+    profile = user_hour.loc[day_type]
+    for user in ["registered", "casual"]:
+        ax.plot(profile.index, profile[user], color=USER_COLORS[user], linewidth=2, label=user.capitalize())
+    n_days = hour.loc[hour["day_type"] == day_type, "dteday"].nunique()
+    ax.set(title=f"{day_type} ({n_days} days)", xlabel="Hour", xticks=range(0, 24, 4))
+axes[0].set_ylabel("Mean rentals per hour")
+axes[0].legend(loc="upper left")
+fig.suptitle("Fig 17 — Hourly demand by user type and day type")
+save_fig("fig17_hourly_user_type.png")
+
+# 18 Weekday × hour heatmap
+week_order = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+week_hour = hour.pivot_table(index="weekday_label", columns="hr", values="cnt", aggfunc="mean").reindex(week_order)
+plt.figure(figsize=(12, 4.5))
+sns.heatmap(week_hour, cmap="Blues", cbar_kws={"label": "Mean rentals per hour"})
+plt.title("Fig 18 — Mean rentals by weekday and hour")
+plt.xlabel("Hour")
+plt.ylabel("")
+plt.yticks(rotation=0)
+save_fig("fig18_weekday_hour_heatmap.png")
+
+# 19 Month × hour heatmap
+month_names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+month_hour = hour.pivot_table(index="mnth", columns="hr", values="cnt", aggfunc="mean")
+month_hour.index = month_names
+plt.figure(figsize=(12, 5.5))
+sns.heatmap(month_hour, cmap="Blues", cbar_kws={"label": "Mean rentals per hour"})
+plt.title("Fig 19 — Mean rentals by month and hour (2011–2012 combined)")
+plt.xlabel("Hour")
+plt.ylabel("")
+plt.yticks(rotation=0)
+save_fig("fig19_month_hour_heatmap.png")
+"""))
+
+cells.append(code(r"""
+# 20 Full daily timeline with trailing 7-day mean
+timeline = day.sort_values("dteday").set_index("dteday")["cnt"]
+low_date, high_date = timeline.idxmin(), timeline.idxmax()
+fig, ax = plt.subplots(figsize=(12, 5))
+ax.plot(timeline.index, timeline, color="#A9B4BA", linewidth=0.9, label="Daily rentals")
+ax.plot(timeline.index, timeline.rolling(7).mean(), color="#2A78D6", linewidth=2, label="7-day average (trailing)")
+for date, offset, align in [(low_date, (-12, 4), "right"), (high_date, (-12, 6), "right")]:
+    ax.scatter(date, timeline[date], color="#1B3A4B", s=36, zorder=3)
+    ax.annotate(
+        f"{date.day} {date:%b %Y}: {timeline[date]:,}", (date, timeline[date]),
+        xytext=offset, textcoords="offset points", ha=align,
+    )
+ax.set(title="Fig 20 — Daily rentals, 2011–2012", xlabel="", ylabel="Rentals per day", ylim=(0, timeline.max() * 1.12))
+ax.legend(loc="upper left")
+save_fig("fig20_daily_timeline.png")
+
+# 21 Share of days in each condition that reach the Q10 high-demand threshold
+fig, axes = plt.subplots(1, 3, figsize=(14, 4.8), sharey=True)
+for ax, col, levels, label in [
+    (axes[0], "season_label", SEASON_ORDER, "Season"),
+    (axes[1], "weathersit_label", WEATHER_ORDER, "Weather"),
+    (axes[2], "day_type", DAY_TYPE_ORDER, "Day type"),
+]:
+    hits = (day["cnt"] >= thr).groupby(day[col]).agg(["sum", "count"]).reindex(levels)
+    bars = ax.bar([x.replace(" / ", " /\n") for x in levels], hits["sum"] / hits["count"] * 100, color="#2A6F7F", width=0.6)
+    ax.bar_label(bars, labels=[f"{int(a)} of {int(b)}" for a, b in hits.to_numpy()], padding=3)
+    ax.set(title=label, xlabel="")
+    ax.grid(axis="x", visible=False)
+axes[0].set_ylabel("High-demand days (% of group)")
+axes[0].margins(y=0.15)
+fig.suptitle(f"Fig 21 — How often each condition reaches high demand (≥ {thr:,.0f} rentals, 90th percentile)")
+save_fig("fig21_high_demand_conditions.png")
+"""))
+
+cells.append(code(r"""
+# 22 Rule-based demand categories (descriptive terciles, NOT a predictive model)
+low_cut, high_cut = day["cnt"].quantile([1 / 3, 2 / 3])
+day_levels = day.assign(
+    demand_level=np.select([day["cnt"] <= low_cut, day["cnt"] <= high_cut], ["Low", "Medium"], default="High")
+)
+print(f"Demand rule: Low <= {low_cut:.0f}; Medium <= {high_cut:.0f}; High above that")
+print(day_levels["demand_level"].value_counts().reindex(["Low", "Medium", "High"]))
+level_colors = {"Low": "#B9D5F4", "Medium": "#5E9FE3", "High": "#174E91"}
+fig, axes = plt.subplots(1, 2, figsize=(12.5, 5), sharey=True)
+for ax, col, levels, label in [
+    (axes[0], "season_label", SEASON_ORDER, "Season"),
+    (axes[1], "weathersit_label", WEATHER_ORDER, "Weather"),
+]:
+    counts = pd.crosstab(day_levels[col], day_levels["demand_level"]).reindex(index=levels, columns=list(level_colors))
+    share = counts.div(counts.sum(axis=1), axis=0) * 100
+    share.index = [f"{name}\n(n = {n})" for name, n in counts.sum(axis=1).items()]
+    share.plot(kind="bar", stacked=True, color=level_colors, ax=ax, rot=0, legend=False)
+    for bars, text_color in zip(ax.containers, ["#1B1B1B", "#1B1B1B", "white"]):
+        ax.bar_label(bars, labels=[f"{v:.0f}%" if v >= 6 else "" for v in bars.datavalues], label_type="center", color=text_color)
+    ax.set(title=label, xlabel="", ylabel="Share of days (%)", ylim=(0, 100))
+    ax.grid(axis="x", visible=False)
+handles, labels = axes[0].get_legend_handles_labels()
+fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.5, -0.06), ncol=3, frameon=False)
+fig.suptitle(f"Fig 22 — Demand level by season and weather (Low ≤ {low_cut:,.0f}; High > {high_cut:,.0f} rentals)")
+save_fig("fig22_demand_categories.png")
+
+# 23 Missing hourly records (absent rows are not assumed to be zero demand)
+full_index = pd.MultiIndex.from_product([day["dteday"], range(24)], names=["dteday", "hr"])
+present = pd.MultiIndex.from_frame(hour[["dteday", "hr"]])
+missing = full_index.difference(present).to_frame(index=False)
+assert len(missing) == len(day) * 24 - len(hour)
+missing_by_date = missing.groupby("dteday").size()
+fig, axes = plt.subplots(1, 2, figsize=(13, 4.6), width_ratios=[2, 1])
+axes[0].vlines(missing_by_date.index, 0, missing_by_date, color="#2A6F7F", linewidth=2)
+axes[0].set(title="By date", xlabel="", ylabel="Missing hours", ylim=(0, 24), yticks=range(0, 25, 4))
+axes[1].bar(range(24), missing.groupby("hr").size().reindex(range(24), fill_value=0), color="#2A6F7F", width=0.7)
+axes[1].set(title="By hour of day", xlabel="Hour", ylabel="Missing dates", xticks=range(0, 24, 4))
+fig.suptitle(f"Fig 23 — {len(missing)} missing hourly records across {len(missing_by_date)} dates")
+save_fig("fig23_missing_hours.png")
+"""))
+
+cells.append(code(r"""
+# 24 Station map — synthetic demonstration, not evidence about real stations
+if trips_stations is not None:
+    departures = trips.groupby("start_station_id").size().rename("departures")
+    station_map = stations.merge(departures, left_on="station_id", right_index=True, how="left").fillna({"departures": 0})
+    fig, ax = plt.subplots(figsize=(9, 7.5))
+    points = ax.scatter(
+        station_map["longitude"], station_map["latitude"], s=station_map["departures"] / 12,
+        c=station_map["departures"], cmap="Blues", vmin=0, edgecolor="#1B3A4B", linewidth=0.8, alpha=0.9,
+    )
+    fig.colorbar(points, ax=ax, label="Simulated departures", shrink=0.8)
+    for rank, row in enumerate(station_map.nlargest(5, "departures").itertuples(), 1):
+        ax.annotate(str(rank), (row.longitude, row.latitude), ha="center", va="center", color="white", fontweight="bold")
+        ax.text(0.22, 0.98 - 0.04 * (rank - 1), f"{rank}. {row.station_name}", transform=ax.transAxes, va="top", fontsize=10)
+    ax.set_aspect(1 / np.cos(np.deg2rad(station_map["latitude"].mean())))
+    ax.margins(0.08)
+    ax.set(title="Fig 24 — Departures by station (SYNTHETIC enhanced trips)", xlabel="Longitude", ylabel="Latitude")
+    save_fig("fig24_station_map_synthetic.png")
+
+# 25 Trip duration — synthetic demonstration; durations come from our generator, not real rides
+if trips_stations is not None:
+    print("Synthetic trip duration (minutes) by user type:")
+    display(trips.groupby("member_type")["duration_min"].describe().round(1))
+    fig, axes = plt.subplots(1, 2, figsize=(13, 4.8))
+    bins = np.arange(0, 62, 2)
+    for user in ["registered", "casual"]:
+        durations = trips.loc[trips["member_type"] == user, "duration_min"]
+        axes[0].hist(
+            durations, bins=bins, weights=np.full(len(durations), 100 / len(durations)),
+            histtype="step", linewidth=2, color=USER_COLORS[user],
+            label=f"{user.capitalize()} (median {durations.median():.1f} min)",
+        )
+        hourly_median = trips[trips["member_type"] == user].groupby("hr")["duration_min"].median()
+        axes[1].plot(hourly_median.index, hourly_median, linewidth=2, color=USER_COLORS[user], label=user.capitalize())
+    over_60 = (trips["duration_min"] > bins[-1]).mean() * 100
+    axes[0].set(
+        title="Distribution by user type", ylabel="Share of user type's trips (%)",
+        xlabel=f"Trip duration (minutes; {over_60:.1f}% of trips over {bins[-1]} min not shown)",
+    )
+    axes[1].set(title="Median by start hour", xlabel="Hour", ylabel="Median duration (minutes)", xticks=range(0, 24, 4))
+    axes[1].set_ylim(bottom=0)
+    for ax in axes:
+        ax.legend()
+    fig.suptitle("Fig 25 — Trip duration by user type (SYNTHETIC enhanced trips)")
+    save_fig("fig25_trip_duration_synthetic.png")
+
+print("All figures saved:", len(figures))
 """))
 
 cells.append(md(r"""
@@ -682,6 +916,31 @@ f7 = (
 )
 findings.append(f7)
 
+# Finding 8
+work_reg = user_hour.loc["Working", "registered"]
+weekend_casual = user_hour.loc["Weekend", "casual"]
+f8 = (
+    f"User types follow different clocks: working-day registered rentals peak at {int(work_reg.idxmax())}:00 "
+    f"(avg {work_reg.max():.0f}), while weekend casual rentals peak at {int(weekend_casual.idxmax())}:00 "
+    f"(avg {weekend_casual.max():.0f}) (Fig 17)."
+)
+findings.append(f8)
+
+# Finding 9
+f9 = (
+    f"Humidity (r = {corr_hum:.2f}) and wind speed (r = {corr_wind:.2f}) have weaker linear associations "
+    f"with daily rentals than temperature (r = {q6_corr_temp:.2f}) (Figs 15–16)."
+)
+findings.append(f9)
+
+# Finding 10
+level_share = pd.crosstab(day_levels["season_label"], day_levels["demand_level"], normalize="index")
+f10 = (
+    f"Using tercile demand levels, {level_share.loc['Summer', 'High']:.0%} of Summer days were high demand "
+    f"versus {level_share.loc['Winter', 'High']:.0%} of Winter days (Fig 22); a descriptive rule, not a prediction."
+)
+findings.append(f10)
+
 print("=== Evidence-based findings ===")
 for i, f in enumerate(findings, 1):
     print(f"{i}. {f}")
@@ -728,7 +987,7 @@ cells.append(md(r"""
 | merge/join with lookup / enhanced stations | B6 |
 | Derived fields | day_type, labels, temp_c, shares, bands |
 | Before vs after counts | B2 vs B4 |
-| ≥10 visualizations | B8 (Figs 1–12+; enhanced 13–14 if present) |
+| ≥10 visualizations | B8 (Figs 1–12 and 15–23; synthetic 13, 14, 24 and 25 if present) |
 | ≥5 evidence-based findings | B9 |
 | Answer Section 5 questions in Python | B7 Q1–Q12 |
 

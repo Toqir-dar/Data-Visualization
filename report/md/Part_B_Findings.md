@@ -9,6 +9,9 @@
 5. Temperature positively associates with demand (corr temp_c vs cnt = 0.63) (Q6, Fig 7–8).
 6. Hourly profile peaks at hour 17 (avg 461) and troughs at hour 4 (avg 6); working days show commute twin-peaks (Q7–Q8, Fig 9–10).
 7. Demand rose from 2011 to 2012 by about 64.9% in total rentals — limited to this two-year window (Q9, Fig 12).
+8. User types follow different clocks: working-day registered rentals peak at 17:00 (avg 468), while weekend casual rentals peak at 14:00 (avg 143) (Fig 17).
+9. Humidity (r = -0.11) and wind speed (r = -0.23) have weaker linear associations with daily rentals than temperature (r = 0.63) (Figs 15–16).
+10. Using tercile demand levels, 51% of Summer days were high demand versus 4% of Winter days (Fig 22); a descriptive rule, not a prediction.
 
 ## Q12 Recommendations
 

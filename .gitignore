@@ -17,6 +17,10 @@ Thumbs.db
 # Power BI / temp
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
+# Generated project files (rebuild with scripts/build_powerbi_project.py); the .pbix is kept
+powerbi/*.Report/
+powerbi/*.SemanticModel/
+powerbi/*.pbip
 *.tmp
 ~$*
 

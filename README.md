@@ -26,10 +26,10 @@ Group_02_Bike_Sharing_Demand_Analytics/
 ├── report/
 │   ├── md/               # Markdown reports
 │   ├── pdf/              # PDF study guides / progress
-│   └── figures/          # EDA charts
+│   └── figures/          # 25 EDA charts (13, 14, 24, 25 synthetic)
 ├── scripts/              # Generators, runners, PDF builders
 ├── sql/                  # Part C: SQLite database, SQL and result CSVs
-├── powerbi/              # Part D (placeholder)
+├── powerbi/              # Part D: Power BI project
 ├── streamlit_app/        # Part E (placeholder)
 ├── presentation/         # Slides (placeholder)
 └── docs/                 # Assignment brief
@@ -42,7 +42,7 @@ Group_02_Bike_Sharing_Demand_Analytics/
 | A — Dataset understanding | Done | `notebooks/Project_Analysis.ipynb`, `report/md/` |
 | B — Python / NumPy / Pandas EDA | Done | `notebooks/Part_B_Data_Preparation_EDA.ipynb` |
 | C — SQL | Done | [Schema, database and queries](sql/README.md) · [Findings](report/md/Part_C_Findings.md) |
-| D — Power BI | Not started | `powerbi/` |
+| D — Power BI | Report built and saved as `.pbix`; PDF export to be added | [Dashboard guide](powerbi/README.md) |
 | E — Streamlit | Not started | `streamlit_app/` |
 
 ## Quick commands (from repo root)
@@ -56,6 +56,9 @@ py -3 scripts/run_part_b.py
 
 # Rebuild SQLite, compare with Pandas and export Part C results
 py -3 scripts/run_part_c.py
+
+# Rebuild the Power BI project (replaces edits made to it)
+py -3 scripts/build_powerbi_project.py --force
 ```
 
 ## Notes
