@@ -30,8 +30,8 @@ Group_02_Bike_Sharing_Demand_Analytics/
 ├── scripts/              # Generators, runners, PDF builders
 ├── sql/                  # Part C: SQLite database, SQL and result CSVs
 ├── powerbi/              # Part D: Power BI project
-├── streamlit_app/        # Part E (placeholder)
-├── presentation/         # Slides (placeholder)
+├── streamlit_app/        # Part E: web application
+├── presentation/         # Final slides (PowerPoint)
 └── docs/                 # Assignment brief
 ```
 
@@ -42,8 +42,10 @@ Group_02_Bike_Sharing_Demand_Analytics/
 | A — Dataset understanding | Done | `notebooks/Project_Analysis.ipynb`, `report/md/` |
 | B — Python / NumPy / Pandas EDA | Done | `notebooks/Part_B_Data_Preparation_EDA.ipynb` |
 | C — SQL | Done | [Schema, database and queries](sql/README.md) · [Findings](report/md/Part_C_Findings.md) |
-| D — Power BI | Report built and saved as `.pbix`; PDF export to be added | [Dashboard guide](powerbi/README.md) |
-| E — Streamlit | Not started | `streamlit_app/` |
+| D — Power BI | Done: 15-page dashboard on the enhanced dataset, with report | [Dashboard guide](powerbi/README.md) · [Module report](report/pdf/Power_BI_Module_Report.pdf) ([Word](report/docx/Power_BI_Module_Report.docx)) |
+| E — Streamlit | Done: 7-page web app | [How to run it](streamlit_app/README.md) |
+| Final report | Done: covers Parts A to E | [PDF](report/Final_Project_Report.pdf) · [Word](report/docx/Final_Project_Report.docx) |
+| Presentation | Done: 14 slides with speaker notes | [Slides](presentation/Final_Presentation.pptx) |
 
 ## Quick commands (from repo root)
 
@@ -59,6 +61,10 @@ py -3 scripts/run_part_c.py
 
 # Rebuild the Power BI project (replaces edits made to it)
 py -3 scripts/build_powerbi_project.py --force
+
+# Open the web app (install streamlit_app/requirements.txt first)
+cd streamlit_app
+py -3 -m streamlit run app.py
 ```
 
 ## Notes
